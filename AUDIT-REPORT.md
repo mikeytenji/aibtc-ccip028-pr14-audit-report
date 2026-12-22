@@ -133,3 +133,23 @@ principal. Repo tests/sims were not run for this version; traces are
 exact arithmetic on the cited lines. Deeper verification (simnet
 repro of F1, full invariant fuzz) will be added to this same report
 before the deadline.
+
+## Addendum (same day, after filing): dedup vs entries #2-#6 on this bounty
+
+Entries filed minutes before ours were read after submission and are
+credited, not claimed: #2 honest verification (no finding); #3 forced
+claim crystallising the `S_next/SCALE_FACTOR` truncation in `gain-of`;
+#4 permissionless `jing-place` floor ratchet + DIA staleness; #5 honest
+verification placeholder; #6 (`mxy77f5m0d906a6c516d`) 73 donated sats
+denying a fresh batch its patience window. F1 above overlaps #6's
+family (window denial forcing floor liquidation) but is a distinct
+mechanism and trace: #6 needs a direct sBTC donation to the vault
+before funding; F1 needs no donation and no attacker funds at all —
+ordinary rewards-treasury money (trace A: 800,000 sats joining an
+elapsed window with 900,000 held; trace B: 400,000 sats under the
+500,000 threshold joining a 100-sat-seeded window) is denied a maker
+phase by the `MIN_RESTART_SATS` + `amount ≥ held` conjuncts in
+`restarts-window` itself. If the poster treats the family as one
+finding, #6 is first for the donation variant; F1's no-donation
+traces stand as the general case. F2 (unguarded `sweep`) and F3
+(split floor underflow) do not appear in entries #1-#6.
